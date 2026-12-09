@@ -1,0 +1,12 @@
+services:
+  ml:
+    build: ./ml-service
+    ports: ["8000:8000"]
+  notify:
+    build: ./notification-service
+    ports: ["8081:8081"]
+  server:
+    build: ./server
+    environment: { ML_URL: "http://ml:8000", NOTIFY_URL: "http://notify:8081", JWT_SECRET: "change-me", ADMIN_PASSWORD: "admin123" }
+    ports: ["4000:4000"]
+    depends_on: [ml]
